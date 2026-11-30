@@ -59,9 +59,9 @@ Cria em `dist/`:
 
 | Ficheiro | Uso |
 | --- | --- |
-| `FanmacOS-3.1.dmg` | abrir e arrastar `FanmacOS.app` para `Applications` |
-| `FanmacOS-3.1.zip` | alternativa portátil, com a app já assinada |
-| `FanmacOS-3.1.sha256` | somas de verificação |
+| `FanmacOS-3.2.dmg` | abrir e arrastar `FanmacOS.app` para `Applications` |
+| `FanmacOS-3.2.zip` | alternativa portátil, com a app já assinada |
+| `FanmacOS-3.2.sha256` | somas de verificação |
 
 O DMG inclui um ficheiro `LEIA-ME.txt` com os passos. No outro Mac:
 
@@ -103,7 +103,7 @@ A amostragem é feita ao mesmo ritmo das leituras; o histórico fica só em mem�
 
 O menu **Energia** mostra a carga da CPU e GPU. Em Macs com bateria mostra também percentagem, temperatura, saúde, ciclos, estado de carga e potência do carregador. Em Macs sem bateria (ou ambientes virtualizados) a secção da bateria é omitida.
 
-**Mostrar bateria na barra** acrescenta uma cápsula com ícone e percentagem, colorida por nível (verde ≥50%, laranja 20–49%, vermelho <20%) e verde enquanto carrega.
+**Mostrar bateria na barra** acrescenta uma cápsula com ícone e percentagem, colorida por nível (verde ≥50%, laranja 20–49%, vermelho <20%) e verde enquanto carrega. O ícone acompanha o nível real (`battery.0`/`.25`/`.50`/`.75`/`.100`), com uma área de símbolo fixa para a barra não se deslocar.
 
 **Mostrar CPU na barra** e **Mostrar RAM na barra** acrescentam as percentagens de utilização, com os símbolos `cpu` e `memorychip`. A RAM é calculada a partir das páginas ativas, wired e comprimidas. Podes desligar qualquer métrica para manter a barra compacta.
 

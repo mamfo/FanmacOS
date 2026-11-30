@@ -114,7 +114,12 @@ check(UsageStyle.cpuSymbol == "cpu", "símbolo CPU")
 check(UsageStyle.ramSymbol == "memorychip", "símbolo RAM")
 check(StatusCapsuleImage.powerTextWidth > 0, "largura do consumo fixa")
 check(PowerStyle.text(9.3).hasSuffix("W"), "texto de consumo")
-check(BatteryStyle.symbolName == "battery.100", "símbolo da bateria")
+check(BatteryStyle.symbolName(percentage: 5, charging: false) == "battery.0", "bateria 0%")
+check(BatteryStyle.symbolName(percentage: 30, charging: false) == "battery.25", "bateria 25%")
+check(BatteryStyle.symbolName(percentage: 55, charging: false) == "battery.50", "bateria 50%")
+check(BatteryStyle.symbolName(percentage: 80, charging: false) == "battery.75", "bateria 75%")
+check(BatteryStyle.symbolName(percentage: 100, charging: false) == "battery.100", "bateria 100%")
+check(StatusCapsuleImage.batterySymbolWidth > 0, "largura fixa do símbolo da bateria")
 check(BatteryStyle.color(percentage: 80, charging: false) != BatteryStyle.color(percentage: 10, charging: false), "cor da bateria por nível")
 
 // Fan profiles

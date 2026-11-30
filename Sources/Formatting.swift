@@ -167,7 +167,16 @@ enum PowerStyle {
 }
 
 enum BatteryStyle {
-    static let symbolName = "battery.100"
+    static func symbolName(percentage: Int, charging: Bool) -> String {
+        _ = charging
+        switch percentage {
+        case ...10: return "battery.0"
+        case ...35: return "battery.25"
+        case ...60: return "battery.50"
+        case ...85: return "battery.75"
+        default: return "battery.100"
+        }
+    }
 
     static func color(percentage: Int, charging: Bool) -> NSColor {
         if charging {
@@ -233,12 +242,20 @@ struct CapsuleSegment {
     let color: NSColor
     let symbolName: String?
     let fixedTextWidth: CGFloat?
+    let fixedSymbolWidth: CGFloat?
 
-    init(text: String, color: NSColor, symbolName: String? = nil, fixedTextWidth: CGFloat? = nil) {
+    init(
+        text: String,
+        color: NSColor,
+        symbolName: String? = nil,
+        fixedTextWidth: CGFloat? = nil,
+        fixedSymbolWidth: CGFloat? = nil
+    ) {
         self.text = text
         self.color = color
         self.symbolName = symbolName
         self.fixedTextWidth = fixedTextWidth
+        self.fixedSymbolWidth = fixedSymbolWidth
     }
 }
 
@@ -283,6 +300,22 @@ enum StatusCapsuleImage {
         "8%"
     ])
 
+    static let batterySymbolWidth: CGFloat = {
+        let configuration = NSImage.SymbolConfiguration(pointSize: 11, weight: .semibold)
+        let names = [
+            "battery.0",
+            "battery.25",
+            "battery.50",
+            "battery.75",
+            "battery.100"
+        ]
+        let widths = names.compactMap {
+            NSImage(systemSymbolName: $0, accessibilityDescription: nil)?
+                .withSymbolConfiguration(configuration)?.size.width
+        }
+        return ceil(widths.max() ?? 14)
+    }()
+
     static func make(_ segments: [CapsuleSegment], leadingPadding: CGFloat = 0, trailingPadding: CGFloat = 4) -> NSImage? {
         guard !segments.isEmpty else { return nil }
 
@@ -301,6 +334,7 @@ enum StatusCapsuleImage {
             let color: NSColor
             let symbol: NSImage?
             let textSize: NSSize
+            let symbolSlotWidth: CGFloat
             let contentWidth: CGFloat
             let actualContentWidth: CGFloat
         }
@@ -308,15 +342,17 @@ enum StatusCapsuleImage {
         let prepared: [Prepared] = segments.map { segment in
             let textSize = (segment.text as NSString).size(withAttributes: textAttributes)
             let symbol = segment.symbolName.flatMap { tintedSymbol(named: $0) }
-            let symbolWidth = symbol.map { $0.size.width + 3 } ?? 0
+            let symbolSlotWidth = max(symbol?.size.width ?? 0, segment.fixedSymbolWidth ?? 0)
+            let symbolPartWidth = symbol != nil ? symbolSlotWidth + 3 : 0
             let textWidth = max(textSize.width, segment.fixedTextWidth ?? 0)
             return Prepared(
                 text: segment.text,
                 color: segment.color,
                 symbol: symbol,
                 textSize: textSize,
-                contentWidth: symbolWidth + textWidth,
-                actualContentWidth: symbolWidth + textSize.width
+                symbolSlotWidth: symbolSlotWidth,
+                contentWidth: symbolPartWidth + textWidth,
+                actualContentWidth: symbolPartWidth + textSize.width
             )
         }
 
@@ -360,13 +396,14 @@ enum StatusCapsuleImage {
             let inset = max(0, (item.contentWidth - item.actualContentWidth) / 2)
             var contentX = rect.minX + padding + inset
             if let symbol = item.symbol {
+                let symbolX = contentX + (item.symbolSlotWidth - symbol.size.width) / 2
                 symbol.draw(in: NSRect(
-                    x: contentX,
+                    x: symbolX,
                     y: rect.midY - symbol.size.height / 2,
                     width: symbol.size.width,
                     height: symbol.size.height
                 ))
-                contentX += symbol.size.width + 3
+                contentX += item.symbolSlotWidth + 3
             }
 
             (item.text as NSString).draw(

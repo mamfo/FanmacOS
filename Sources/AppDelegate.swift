@@ -377,8 +377,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 segments.append(CapsuleSegment(
                     text: "\(battery.percentage)%",
                     color: BatteryStyle.color(percentage: battery.percentage, charging: battery.charging),
-                    symbolName: BatteryStyle.symbolName,
-                    fixedTextWidth: StatusCapsuleImage.batteryTextWidth
+                    symbolName: BatteryStyle.symbolName(
+                        percentage: battery.percentage,
+                        charging: battery.charging
+                    ),
+                    fixedTextWidth: StatusCapsuleImage.batteryTextWidth,
+                    fixedSymbolWidth: StatusCapsuleImage.batterySymbolWidth
                 ))
             } else if prefs.showPowerInMenuBar, let watts = energySnapshot.systemWatts {
                 segments.append(CapsuleSegment(
