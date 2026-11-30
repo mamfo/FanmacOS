@@ -59,9 +59,9 @@ Cria em `dist/`:
 
 | Ficheiro | Uso |
 | --- | --- |
-| `FanmacOS-3.2.dmg` | abrir e arrastar `FanmacOS.app` para `Applications` |
-| `FanmacOS-3.2.zip` | alternativa portátil, com a app já assinada |
-| `FanmacOS-3.2.sha256` | somas de verificação |
+| `FanmacOS-3.3.dmg` | abrir e arrastar `FanmacOS.app` para `Applications` |
+| `FanmacOS-3.3.zip` | alternativa portátil, com a app já assinada |
+| `FanmacOS-3.3.sha256` | somas de verificação |
 
 O DMG inclui um ficheiro `LEIA-ME.txt` com os passos. No outro Mac:
 
